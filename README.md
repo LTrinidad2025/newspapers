@@ -4,6 +4,8 @@ You can find the instructions for this lab at [More Than Equations][more-than-eq
 
 We will use [Gradle][gradle] to automate common development tasks, [JUnit][junit] for unit testing, and [JMH][jmh] for benchmarking.
 
+This repository has a folder called `plays/` which contains a couple of plays by William Shakespeare. You will use these plays when stress testing your code.
+
 ## Building the App
 
 You can build the app using:
