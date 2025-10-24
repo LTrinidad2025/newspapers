@@ -1,9 +1,10 @@
 package org.example.jmh;
 
-import org.example.GreetingGenerator;
+import org.example.magazineThingy;
 import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.infra.Blackhole;
-import org.openjdk.jmh.annotations.Warmup;
+
+//import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.concurrent.TimeUnit;
 
@@ -12,12 +13,13 @@ import java.util.concurrent.TimeUnit;
 @State(Scope.Benchmark)
 @Fork(value = 1, warmups = 2)
 @Warmup(iterations = 2)
-public class SampleBenchmark {
+public class Benchmarking {
   @Benchmark
   @Timeout(time = 5, timeUnit = TimeUnit.SECONDS)
   public void sayHelloBenchmark(Blackhole bh) {
-      GreetingGenerator generator = new GreetingGenerator();
-      String output = generator.sayHello();
-      bh.consume(output);
+    magazineThingy generator = new magazineThingy();
+    String[] text = {"hi"};
+    Boolean output = generator.canCreateMessage("Pride of a Nation, a beast made of ", text, true);
+    bh.consume(output);
   }
 }
