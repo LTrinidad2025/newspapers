@@ -5,11 +5,12 @@ import java.util.HashMap;
 //import java.util.Queue;
 import java.util.Stack;
 
+
 public class magazineThingy {
   // This is just an example class to demonstrate how everything works
   // You should delete this file when you implement your own solution
 
-  public boolean canCreateMessage(String message, String[] articles, boolean caseSeisitve){
+  public boolean canCreateMessage(String message, ArrayList<String> articles, boolean caseSeisitve){
     //if caseSensitive is false, then the function won't be picky on lower/upper case letters. (a = A)
     //If true, then it will be. (a =/= A)
 
@@ -24,7 +25,7 @@ public class magazineThingy {
       message = temp;
     }
 
-    if(articles.length == 0){
+    if(articles.size() == 0){
       return false; //Obviously the function can't recreate the message from nothing, so the
       //Function ends early if this is the case.
     }//This is just an O(1) operation as it just detects if "articles" has anything or not.
@@ -36,8 +37,8 @@ public class magazineThingy {
 
     String longword = ""; //This will combine all the words in the "articles" array.
 
-    for(int i = 0; i < articles.length; i ++){
-      longword = longword + articles[i];
+    for(int i = 0; i < articles.size(); i ++){
+      longword = longword + articles.get(i);
     }//This is an O(n) operation as it combines every word in the array via iteraion.
 
     if(!caseSeisitve){

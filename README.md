@@ -45,3 +45,4 @@ You can run the benchmarking utility using:
 [junit]: https://junit.org/
 [more-than-equations]: https://morethanequations.com/Computer-Science/Labs/Magazine-Clippings
 "# newsPaperThingies" 
+"# newspapers" 

@@ -30,13 +30,29 @@ public class Benchmarking {
   @Timeout(time = 5, timeUnit = TimeUnit.SECONDS)
   public void thisIsGonnaTakeTooLong(Blackhole bh) throws FileNotFoundException {
     File onePlay = new File("othello.txt");
-    File otherPlay = new File("romAndJul.txt");
-    Scanner scan1 = new Scanner(onePlay);
-    Scanner scan2 = new Scanner(otherPlay);
-    String othello = scan1.nextLine();
-    String[] raj = {scan2.nextLine()};
-    magazineThingy generator = new magazineThingy();
-    Boolean output = generator.canCreateMessage(othello, raj, true);
-    bh.consume(output);
+    File otherPlay = new File("romeo_and_juliet.txt");
+    Scanner scan1 = null;
+    Scanner scan2 = null;
+    try{
+      scan1 = new Scanner(onePlay);
+      scan2 = new Scanner(otherPlay);
+      String othello = "";
+      while(scan1.hasNextLine()){
+        String txt = scan1.nextLine();
+        othello = othello + txt;
+      }
+      ArrayList<String> raj = new ArrayList<String>();
+      while(scan2.hasNextLine()){
+        raj.add(scan2.nextLine());
+      }
+      magazineThingy generator = new magazineThingy();
+      Boolean output = generator.canCreateMessage(othello, raj, true);
+      bh.consume(output);
+    }catch (FileNotFoundException e){
+      System.err.println("Error: File not found. " + e.getMessage());
+    }finally{
+      if(scan1 !=  null){scan1.close();}
+      if(scan2 !=  null){scan2.close();}
+    }
   }
 }
